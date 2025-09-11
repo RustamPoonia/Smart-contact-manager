@@ -104,5 +104,3 @@ A **Spring Boot** application built using the **MVC design pattern** that allows
 Contributions are welcome! Feel free to fork the repository and submit pull requests.
 
 ---
-
-Would you like me to also add a **project data flow diagram** (control from controller → service → repository → DB and back) in the README for better professional documentation?
