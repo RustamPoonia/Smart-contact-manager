@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{user/user_base :: user_parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Update Contact</title>
+</head>
+
+<body>
+    <section id="content">
+        <div class="flex justify-center ">
+            <div class="block w-full max-w-screen-md min-h-[200px]  pt-6 pl-6 pr-6 pb-8 bg-white  rounded-xl shadow-sm hover:bg-gray-100 
+                      dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
+                <h5 class="mb-4  text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                   Update Contact
+                </h5>
+                <!-- Error Message -->
+                <div th:if="${error}"
+                    class="flash-message mb-4 px-4 py-2 rounded-full bg-red-50 text-red-700 border border-red-200 flex items-center gap-2 text-sm shadow-md max-w-xs mx-auto">
+                    <span class="text-lg">⚠️</span>
+                    <span th:text="${error}">error</span>
+                </div>
+                <!-- Update Form -->
+                <form  
+                        th:action="@{'/user/contacts/updatecontact/'+${contactid}}" 
+                        enctype="multipart/form-data"
+                        method="post" 
+                        th:object="${contactform}" 
+                        novalidate >
+                    <div class="grid gap-6 mb-6 md:grid-cols-2">
+                        <div>
+                            <label for="full_name"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Full name</label>
+                            <input th:field="*{name}" type="text" 
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="John" required />
+                                <p class="text-sm text-red-600 mt-1 "th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
+                                </p>
+                        </div>
+                        <div>
+                            <label for="phonenumber"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Phone
+                                number</label>
+                            <input th:field="*{phonenumber}" type="text" 
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="8905694001"  required />
+                                <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('phonenumber')}" th:errors="*{phonenumber}">
+                                </p>
+                        </div>
+                        <div>
+                            <label for="website"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Website URL</label>
+                            <input th:field="*{websiteLink}" type="url" 
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="http://SCMcloud.com" required />
+                        </div>
+                        <div>
+                            <label for="linkedin"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Linkedin Id</label>
+                            <input th:field="*{linkedinLink}" type="url" 
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="linkedin.com" required />
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email
+                            address</label>
+                        <input th:field="*{email}" type="email" 
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="john.doe@company.com" required />
+                            <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                            </p>  
+                    </div>
+                    <div class="mb-4">
+                        <label for="address" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Address</label>
+                        <input th:field="*{address}" type="text" 
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="Flat 201, Sunshine Apartments, Andheri East, Mumbai - 400069" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description"
+                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Description</label>
+                        <textarea th:field="*{description}" id="description" rows="4"
+                            class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="Write somthing about your contact..."></textarea>
+                    </div>
+
+                    <!-- <div class="mb-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                            for="image_input">Contact Image
+                            </label>
+                        <input
+                            class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                             th:field="*{contactimage}" type="file">
+                    </div> -->
+
+                    <div class="flex items-start mb-6">
+                        <div class="flex items-center h-5">
+                            <input th:field="*{favorite}" type="checkbox" 
+                                class="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800"
+                                 />
+                        </div>
+                        <label  for="favorite" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Add to
+                            favorite</label>
+                    </div>
+                    <button type="submit"
+                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 mb-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Update Contact</button>
+                    <button type="button"
+                        onclick="window.location.href='/user/contacts'"
+                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Cancel</button>
+                </form>
+
+            </div>
+        </div>
+        </div>
+        <script>
+            setTimeout(() => {
+                document.querySelectorAll('.flash-message').forEach(el => el.remove());
+            }, 3000); // 3 seconds
+        </script>
+
+</body>
+
+</html>

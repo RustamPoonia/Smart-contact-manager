@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{})}">
+
+<head>
+    <title>services</title>
+</head>
+
+<body>
+    <section id="content">
+        <!-- <body class="bg-gradient-to-r from-indigo-800 to-blue-900 min-h-screen text-gray-800 dark:text-white"> -->
+ <header class="text-4xl font-bold text-center bg-blue-600 text-white  py-12 mb-12 animate-fade-in">
+              <h1 class="text-4xl font-bold mt-16">Our Services</h1>
+            </header>
+        <main class="container mx-auto px-8 py-8">
+           
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.1s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="currentColor" viewBox="0 0 512 512">
+                        <path
+                            d="M384 48c8.8 0 16 7.2 16 16l0 384c0 8.8-7.2 16-16 16L96 464c-8.8 0-16-7.2-16-16L80 64c0-8.8 7.2-16 16-16l288 0zM96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L96 0zM240 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16l192 0c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80l-64 0zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64zM496 192c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Manage Contacts</h2>
+                    <p class="text-gray-600 dark:text-gray-300">Custom web applications tailored to your business needs.
+                        We use cutting-edge technologies to deliver fast, responsive, and scalable solutions.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.2s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Mobile Responsive</h2>
+                    <p class="text-gray-600 dark:text-gray-300">Innovative mobile applications for iOS and Android. We
+                        create user-friendly apps that engage your audience and drive business growth.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.3s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Connections </h2>
+                    <p class="text-gray-600 dark:text-gray-300">Turn your data into actionable insights. Our analytics
+                        services help you make informed decisions and optimize your business processes.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.4s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016zM12 9v2m0 4h.01" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Contact security</h2>
+                    <p class="text-gray-600 dark:text-gray-300">Protect your digital assets with our comprehensive
+                        cybersecurity solutions. We offer threat detection, risk assessment, and security consulting
+                        services.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.5s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Cloud Facility</h2>
+                    <p class="text-gray-600 dark:text-gray-300">Leverage the power of cloud computing for your business.
+                        We provide cloud migration, management, and optimization services to enhance your IT
+                        infrastructure.</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 animate-fade-in"
+                    style="animation-delay: 0.6s;">
+                    <svg xmlns="http://www.w3.org/2000/svg"  class="h-12 w-17 text-indigo-800 dark:text-indigo-400 mb-4"
+                        fill="currentColor" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                        <path
+                            d="M512 80c8.8 0 16 7.2 16 16l0 32L48 128l0-32c0-8.8 7.2-16 16-16l448 0zm16 144l0 192c0 8.8-7.2 16-16 16L64 432c-8.8 0-16-7.2-16-16l0-192 480 0zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm56 304c-13.3 0-24 10.7-24 24s10.7 24 24 24l48 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0zm128 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0z" />
+                    </svg>
+                    <h2 class="text-xl font-semibold text-indigo-800 dark:text-white mb-2">Payments</h2>
+                    <p class="text-gray-600 dark:text-gray-300">Harness the power of artificial intelligence and machine
+                        learning. We develop smart solutions that automate processes and provide valuable predictions.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <style>
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .animate-fade-in {
+                animation: fadeIn 0.5s ease-out forwards;
+            }
+        </style>
+
+</body>
+
+</html>
+</section>
+</body>
+
+</html>

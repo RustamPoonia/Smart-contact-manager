@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{user/user_base :: user_parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+   <title>Contacts</title>
+</head>
+
+<body>
+   <section id="content">
+      <!-- Register successfully message -->
+      <div th:if="${success}"
+         class="flash-message mb-4 px-6 py-3 rounded-lg bg-green-50 text-green-800 border-2 border-green-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+         <span class="text-lg">✅</span>
+         <p th:text="${success}"></p>
+      </div>
+
+      <div class="relative overflow-x-auto shadow-md sm:rounded-lg p-5">
+         <div
+            class="flex items-center justify-between flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white dark:bg-gray-900">
+            <h5 class="mb-4  text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+               Contacts
+            </h5>
+            <a href="@{/user/export-contacts}"
+               class="group flex items-center text-green-600 hover:text-green-800 transition font-medium">
+               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                     d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+               </svg>
+               <span
+                  class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap ml-1">
+                  Export
+               </span>
+            </a>
+            <label for="table-search" class="sr-only">Search</label>
+            <div class="relative">
+               <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                  <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                  </svg>
+               </div>
+               <input type="text" id="table-search-users"
+                  class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Search for users">
+            </div>
+         </div>
+         <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+               <tr>
+                  <th scope="col" class="px-6 py-3">
+                     Name
+                  </th>
+                  <th scope="col" class="px-6 py-3">
+                     Number
+                  </th>
+                  <th scope="col" class="px-6 py-3">
+                     Link
+                  </th>
+                  <th scope="col" class="px-6 py-3">
+                     Chat
+                  </th>
+                  <th scope="col" class="px-6 py-3">
+                     Status
+                  </th>
+                  <th scope="col" class="px-6 py-3">
+                     Action
+                  </th>
+               </tr>
+            </thead>
+            <tbody>
+
+               <tr th:each="contact:${pagecontact.content}"
+                  class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+                  <th scope="row" class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white">
+                     <img th:src="@{${contact.picture}}"
+                        onerror="this.src='https://imgs.search.brave.com/3upEr-piayxakd4qewhBnNO55Wzd7TiN41rd-xqcZ0s/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzEyLzEwLzQ0LzAz/LzM2MF9GXzEyMTA0/NDAzMzZfbU1IVUk3/V1NyOWZUTDU3ZUU3/M3RPYmtIQmYyOGx2/M0cuanBn'"
+                        class="w-10 h-10 rounded-full" src="/docs/images/people/profile-picture-1.jpg" alt="Jese image">
+                     <div class="ps-3">
+                        <div class="text-base font-semibold" th:text="${contact.name}">Neil Sims</div>
+                        <div class="font-normal text-gray-500" th:text="${contact.email}">neil.sims@flowbite.com</div>
+                     </div>
+                  </th>
+                  <td class="px-6 py-4">
+                     <i class="fa-solid fa-phone w-4 h-4"></i>
+                     <span th:text="${contact.phonenumber}"> 890*******</span>
+
+                  </td>
+                  <td>
+                     <div class="px-6 py-4 flex items-center gap-4">
+                        <a th:href="${contact.websiteLink}" target="_blank"
+                           class="relative group text-gray-500 hover:text-blue-600">
+                           <i class="fa-solid fa-link text-xl"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              Website
+                           </span>
+                        </a>
+                        <a th:href="${contact.linkedInLink}" target="_blank"
+                           class="relative group text-gray-500 hover:text-blue-700">
+                           <i class="fa-brands fa-linkedin text-xl"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              LinkedIn
+                           </span>
+                        </a>
+
+                     </div>
+                  </td>
+                  <td>
+                     <div class=" px-6 py-4 flex items-center gap-4">
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+                           class="relative group text-green-600 hover:text-green-800">
+                           <i class="fab fa-whatsapp text-2xl"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              Watshapp
+                           </span>
+                        </a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+                           class="relative group text-blue-600 hover:text-blue-800">
+                           <i class="fas fa-envelope  text-xl"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              Email
+                           </span>
+                        </a>
+                     </div>
+                  </td>
+                  <td class="px-6 py-4" th:if="${contact.favorite}">
+                     <div class="flex items-center text-yellow-500" title="Favorite">
+                        <i class="fa-solid fa-star mr-2"></i>
+                        <span class="text-gray-800 text-sm">Favorite</span>
+                     </div>
+                  </td>
+                  <td class="px-6 py-4 text-gray-400" th:unless="${contact.favorite}">
+                     <div class="flex items-center" title="Not Favorite">
+                        <i class="fa-regular fa-star mr-2"></i>
+                        <span class="text-sm">Not Favorite</span>
+                     </div>
+                  </td>
+
+                  <td>
+                     <div>
+                        <button th:onclick="loadcontactdata([[${contact.id}]])"
+                           class="relative group p-2 text-gray-500 hover:text-blue-700">
+                           <i class="fa-solid fa-eye"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              View
+                           </span>
+                        </button>
+                        <a th:href="@{'/user/contacts/update/'+${contact.id}}"
+                           class="relative group p-2 text-gray-500 hover:text-blue-700">
+                           <i class="fa-solid fa-file-pen"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              Update
+                           </span>
+                        </a>
+                        <!-- <a 
+                        th:href="@{'/user/contacts/delete/'+${contact.id}}" 
+                      class="relative group p-2 text-gray-500 hover:text-blue-700">
+                      <i class="fa-solid fa-trash"></i>
+                     <span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                       Delete
+                     </span>
+                  </a> -->
+                        <button th:onclick="deletecontactdata([[${contact.id}]])"
+                           class="relative group p-2 text-gray-500 hover:text-blue-700">
+                           <i class="fa-solid fa-trash"></i>
+                           <span
+                              class="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200">
+                              Delete
+                           </span>
+                        </button>
+                     </div>
+                  </td>
+               </tr>
+            </tbody>
+         </table>
+         <!-- Pagination Component -->
+         <div class="Pagibation_container text-center p-4">
+            <nav aria-label="Page nevigation component">
+               <ul class="inline-flex -space-x-px text-sm ">
+                  <li th:unless="${pagecontact.first}">
+                     <a th:href="@{'/user/contacts?size='+${pagesize}+'&page='+${pagecontact.number-1}}"
+                        class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Previous</a>
+                  </li>
+                  <li th:each="index : ${#numbers.sequence(0,pagecontact.totalPages-1)}">
+
+                     <a th:classappend="${index} == ${pagecontact.number} ? ' bg-gray-300 text-gray-700 ' : '   bg-white  dark:bg-gray-800  '"
+                        th:href="@{'/user/contacts?size='+${pagesize}+'&page='+${index}}"
+                        class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+                        th:text="${index+1}">page number</a>
+                  </li>
+                  <li th:unless="${pagecontact.last}">
+                     <a th:href="@{'/user/contacts?size='+${pagesize}+'&page='+${pagecontact.number+1}}"
+                        class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Next</a>
+                  </li>
+               </ul>
+            </nav>
+            <div th:replace="~{user/contacts_model :: contact}"></div>
+            <div th:replace="~{user/delete_conform :: deleteconform}"></div>
+         </div>
+
+      </div>
+
+   </section>
+   <script th:src="@{'/js/contact.js'}"></script>
+   <script>
+      setTimeout(() => {
+         document.querySelectorAll('.flash-message').forEach(el => el.remove());
+      }, 3000); // 3 seconds
+   </script>
+</body>
+
+</html>

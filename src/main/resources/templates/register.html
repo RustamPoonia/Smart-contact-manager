@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Register</title>
+</head>
+
+<body>
+    <section id="content">
+        <div class="flex justify-center ">
+            <div class="block w-full max-w-md min-h-[200px] border-t-[7px] border-blue-600 pt-6 pl-6 pr-6 pb-8 bg-white border rounded-xl shadow-sm hover:bg-gray-100 
+                      dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
+                <h5 class="mb-3  text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    Register Here
+                </h5>
+                <!-- Flash Messages -->
+                <div th:if="${success}"
+                    class="flash-message mb-4 px-6 py-3 rounded-lg bg-green-50 text-green-800 border-2 border-green-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+                    <span class="text-lg">✅</span>
+                    <p th:text="${success}"></p>
+                </div>
+
+                <div th:if="${error}"
+                    class="flash-message mb-4 px-6 py-3 rounded-lg  bg-red-100 text-red-800 border border-red-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+                    <span class="text-lg">⚠️</span>
+                    <p th:text="${error}"></p>
+                </div>
+                  
+                <div th:if="${invalid}"
+                    class="flash-message mb-4 px-6 py-3 rounded-lg  bg-red-100 text-red-800 border border-red-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+                    <span class="text-lg">⚠️</span>
+                    <p th:text="${invalid}"></p>
+                </div>
+
+                <!-- <div th:if="${error}"
+                    class="flash-message mb-4 px-4 py-3 rounded bg-red-100 text-red-800 border border-red-300">
+                    <p th:text="${error}"></p>
+                </div> -->
+
+                <!-- Register Form  -->
+                <form th:action="@{'/do-register'}" method="post" th:object="${userForm}" class="max-w-sm mx-auto"
+                    novalidate>
+                    <!-- name field -->
+                    <div class="mb-2">
+                        <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Name</label>
+                        <input type="text" th:field="*{name}" id="name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="Enter Here" required />
+                        <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
+                        </p>
+
+                    </div>
+                    <!-- email -->
+                    <div class="mb-2">
+                        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Email</label>
+                        <input type="email" th:field="*{email}" id="email"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="johndro@gmail.com" required />
+                        <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                        </p>
+
+                    </div>
+                    <!-- phone Number -->
+                    <div class="mb-2">
+                        <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Mobile Number</label>
+                        <input type="text" th:field="*{phone}" id="phone"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            placeholder="+91" required />
+                        <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">
+                        </p>
+
+                    </div>
+                    <!-- password -->
+                    <div class="mb-4">
+                        <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your
+                            password</label>
+                        <input type="password" th:field="*{password}" id="password"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                            required />
+                        <p class="text-sm text-red-600 mt-1" th:if="${#fields.hasErrors('password')}"
+                            th:errors="*{password}"></p>
+
+                    </div>
+                    <!-- Submit Button -->
+                    
+                    <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5  text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Create an account</button>
+                        <div class="flex items-start mt-3 mb-3">
+                            <label for="terms" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Already have an acount?
+                                <a href="/login" class="text-blue-600 hover:underline dark:text-blue-500">Login here
+                                </a></label>
+                        </div>
+                    </form>
+
+            </div>
+        </div>
+        </div>
+
+    </section>
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.flash-message').forEach(el => el.remove());
+        }, 3000); // 3 seconds
+    </script>
+
+</body>
+
+</html>

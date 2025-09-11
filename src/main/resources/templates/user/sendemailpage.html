@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html class="light" lang="en" th:replace="~{user/user_base :: user_parent(~{::#content},~{::title},~{})}">
+
+<head>
+    <title>Profile Page</title>
+</head>
+
+<body>
+
+    <div id="content">
+
+        <!-- Flash Messages -->
+        <div th:if="${success}"
+            class="flash-message mb-4 px-6 py-3 rounded-lg bg-green-50 text-green-800 border-2 border-green-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+            <span class="text-lg">✅</span>
+            <p th:text="${success}"></p>
+        </div>
+
+        <div th:if="${error}"
+            class="flash-message mb-4 px-6 py-3 rounded-lg  bg-red-100 text-red-800 border border-red-300 flex items-center gap-3 text-sm shadow-lg max-w-md mx-auto">
+            <span class="text-lg">⚠️</span>
+            <p th:text="${error}"></p>
+        </div>
+        <div class="  max-w-6xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl  border-2 border-blue-400">
+
+            <div class="max-w-screen-lg mx-auto p-5">
+                <div class="grid grid-cols-1 md:grid-cols-12 border">
+                    <div class="bg-gray-900 md:col-span-4 p-10 text-white">
+                        <p class="mt-4 text-sm leading-7 font-regular uppercase">
+                            Contact
+                        </p>
+                        <h3 class="text-3xl sm:text-4xl leading-normal font-extrabold tracking-tight">
+                            Send <span class="text-indigo-600">Email</span>
+                        </h3>
+                        <p class="mt-4 leading-7 text-gray-200">
+                            You can send Email to anyone from here
+                        </p>
+
+
+
+                        <div class="flex items-center mt-5">
+                            <svg class="h-6 mr-2 text-indigo-600" fill="currentColor" version="1.1" id="Capa_1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+                                y="0px" viewBox="0 0 300.988 300.988" style="enable-background:new 0 0 300.988 300.988;"
+                                xml:space="preserve">
+                                <g>
+                                    <g>
+                                        <path d="M150.494,0.001C67.511,0.001,0,67.512,0,150.495s67.511,150.493,150.494,150.493s150.494-67.511,150.494-150.493
+                S233.476,0.001,150.494,0.001z M150.494,285.987C75.782,285.987,15,225.206,15,150.495S75.782,15.001,150.494,15.001
+                s135.494,60.782,135.494,135.493S225.205,285.987,150.494,285.987z">
+                                        </path>
+                                        <polygon
+                                            points="142.994,142.995 83.148,142.995 83.148,157.995 157.994,157.995 157.994,43.883 142.994,43.883 		">
+                                        </polygon>
+                                    </g>
+                                </g>
+                            </svg>
+                            <span class="text-sm">24/7</span>
+                        </div>
+
+                    </div>
+                    <form class="md:col-span-8 p-10" th:action="@{'/send-email'}" method="post"
+                        th:object="${messageform}" novalidate>
+                       
+                        <div class="flex flex-wrap -mx-3 mb-6">
+                            <div class="w-full px-3">
+                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+                                    for="sendToEmail">
+                                    Send To
+                                </label>
+                                <input th:field="*{sendToEmail}"
+                                    class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                                    id="sendToEmail" type="email" placeholder="reciver@gmail.com">
+
+                            </div>
+                            <div class="w-full px-3">
+                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+                                    for="subject">
+                                    Email Subject
+                                </label>
+
+                                <input th:field="*{subject}"
+                                    class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                                    id="subject" type="text" placeholder="subject">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap -mx-3 mb-6">
+                            <div class="w-full px-3">
+                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
+                                    for="message">
+                                    Your Message
+                                </label>
+                                <textarea th:field="*{message}" rows="10"
+                                    class="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"></textarea>
+                            </div>
+                            <div class="flex justify-between w-full px-3">
+                                <!-- <div class="md:flex md:items-center">
+                                    <label class="block text-gray-500 font-bold">
+                                        <input class="mr-2 leading-tight" type="checkbox">
+                                        <span class="text-sm">
+                                            Send me your newsletter!
+                                        </span>
+                                    </label>
+                                </div> -->
+                                <button
+                                    class="shadow bg-blue-700 hover:bg-blue-800 focus:shadow-outline focus:outline-none text-white font-bold py-2 px-6 rounded"
+                                    type="submit">
+                                    Send Message
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.flash-message').forEach(el => el.remove());
+        }, 3000); // 3 seconds
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+
+</html>
