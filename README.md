@@ -1,4 +1,4 @@
-                          # 📒 Smart Contact Manager
+# 📒 Smart Contact Manager
 
 A **Spring Boot** application built using the **MVC design pattern** that allows users to manage their personal contacts with a modern UI and secure authentication.
 
